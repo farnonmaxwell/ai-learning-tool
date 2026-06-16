@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Learning Tool
 
-## Getting Started
+**AI Learning Tool** is a Next.js application that provides practical AI skills training for professionals.
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+A structured learning path that takes you from AI basics to advanced professional applications. It includes progressive lessons, hands-on exercises, and practical projects.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: Next.js (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Database/Auth**: Supabase
+- **Payments**: Stripe
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup Instructions
 
-## Learn More
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/farnonmaxwell/ai-learning-tool.git
+   cd ai-learning-tool
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Environment Variables**
+   Create a `.env.local` file with the following variables:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   Required variables:
+   - `NEXT_PUBLIC_SUPABASE_URL` - Supabase database URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anon key
+   - `SUPABASE_SERVICE_ROLE_KEY` - Supabase service role key
+   - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` - Stripe publishable key
+   - `STRIPE_SECRET_KEY` - Stripe secret key
+   - `STRIPE_WEBHOOK_SECRET` - Stripe webhook secret
+   - `STRIPE_LEARN_SINGLE_PRICE_ID` - Single Module price ID
+   - `STRIPE_LEARN_FULL_PRICE_ID` - Full Access price ID
+   - `NEXT_PUBLIC_APP_URL` - Application URL
 
-## Deploy on Vercel
+4. **Run the development server**
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Stripe Configuration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application uses the following pricing tiers:
+
+- Single Module: $19.99
+- Full Access: $34.99
+
+Make sure to configure the corresponding Price IDs in your Stripe dashboard and `.env.local` file.
+
+## Deployment
+
+This application is designed to be deployed on Vercel or any Next.js-compatible hosting platform. Ensure all environment variables are set in your deployment environment.
